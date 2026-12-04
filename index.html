@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics 1 Hub | AP Physics Learning</title>
+<style>
+:root {
+  --bg:#081321; --panel:#102236; --panel2:#142b41;
+  --cyan:#38d9f5; --text:#edf6ff; --muted:#91a6ba;
+  --border:#243c52; --red:#fb7185; --yellow:#facc15;
+  --green:#4ade80; --blue:#60a5fa;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif}
+button{cursor:pointer;font:inherit}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0c1b2b;padding:26px 18px;
+border-right:1px solid var(--border);position:fixed;height:100vh}
+.logo{font-size:27px;color:var(--cyan);font-weight:bold}
+.brand{font-size:19px;font-weight:bold;margin-top:8px}
+.sub{font-size:12px;color:var(--muted);margin-top:5px}
+.navtitle{font-size:11px;color:var(--muted);margin:40px 10px 12px}
+.nav button{display:block;width:100%;padding:13px;margin:5px 0;
+background:transparent;border:0;border-radius:9px;color:#b8c9d9;
+text-align:left;font-size:14px}
+.nav button.active,.nav button:hover{background:#15364c;color:var(--cyan)}
+.course{position:absolute;bottom:25px;left:20px;right:20px;
+padding:15px;border:1px solid var(--border);border-radius:12px}
+main{margin-left:245px;width:calc(100% - 245px)}
+header{padding:19px 30px;background:#0c1b2b;border-bottom:1px solid var(--border);
+display:flex;justify-content:space-between;align-items:center;gap:15px}
+header small{color:var(--muted)}
+.switch{display:flex;background:#172b40;padding:4px;border-radius:10px}
+.switch button{border:0;background:transparent;color:#b8c9d9;
+padding:9px 13px;border-radius:7px}
+.switch button.active{background:var(--cyan);color:#071522;font-weight:bold}
+.content{padding:30px;max-width:1400px;margin:auto}
+h1{font-size:30px;margin:8px 0}
+h2{font-size:19px;margin:0 0 8px}
+h3{font-size:16px;margin:0 0 8px}
+p{line-height:1.5}
+.muted{color:var(--muted);font-size:13px}
+.cyan{color:var(--cyan)}
+.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:25px 0}
+.card{background:var(--panel);border:1px solid var(--border);
+border-radius:14px;padding:20px}
+.metric{font-size:30px;font-weight:bold;color:var(--cyan);margin:12px 0 5px}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:20px}
+.bar{height:8px;background:#263d51;border-radius:10px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--cyan);border-radius:10px}
+.unit{margin:22px 0}
+.unitline{display:flex;justify-content:space-between;font-size:13px;margin-bottom:9px}
+.assignment{padding:14px 0;border-bottom:1px solid var(--border)}
+.assignment:last-child{border:0}
+.assignment small{color:var(--muted)}
+.tag{display:inline-block;border-radius:20px;padding:5px 9px;font-size:11px;
+font-weight:bold}
+.red{background:#7f1d2d55;color:#fda4af}
+.yellow{background:#713f1255;color:#fde047}
+.green{background:#14532d55;color:#86efac}
+.blue{background:#1e3a8a55;color:#93c5fd}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}
+th{text-align:left;color:var(--muted);font-size:11px}
+th,td{padding:15px 10px;border-bottom:1px solid var(--border)}
+.tablewrap{overflow-x:auto}
+.action{border:1px solid var(--border);background:#173047;color:var(--cyan);
+padding:9px 12px;border-radius:8px}
+.action:hover{background:#20415c}
+.section{display:none}
+.section.active{display:block}
+.tip{margin-top:25px;background:#0d3041;border:1px solid #15516a;
+border-radius:13px;padding:18px}
+.topic{padding:16px;margin:10px 0;background:var(--panel2);
+border:1px solid var(--border);border-radius:10px}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:11px}
+.mobile{display:none}
+@media(max-width:900px){
+.sidebar{width:200px}.layout main{margin-left:200px;width:calc(100% - 200px)}
+.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+.sidebar{display:none}main{margin-left:0;width:100%}
+.content{padding:18px}header{padding:15px}
+.grid{gap:9px}.card{padding:13px}.metric{font-size:25px}
+h1{font-size:25px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="logo">⚛</div>
+  <div class="brand">PHYSICS 1 HUB</div>
+  <div class="sub">AP Physics Learning Center</div>
+  <div class="navtitle">LEARNING CENTER</div>
+  <nav class="nav">
+    <button class="active" onclick="showSection('Overview',this)">⌂ &nbsp; Overview</button>
+    <button onclick="showSection('Labs',this)">⚗ &nbsp; Labs</button>
+    <button onclick="showSection('Study Center',this)">∑ &nbsp; Study Center</button>
+    <button onclick="showSection('Homework',this)">▤ &nbsp; Homework</button>
+    <button onclick="showSection('My Progress',this)">◷ &nbsp; My Progress</button>
+  </nav>
+  <div class="course">
+    <div class="muted">CURRENT COURSE</div>
+    <p><b>AP Physics 1</b></p>
+    <div class="cyan" style="font-size:12px">Mechanics & Motion</div>
+  </div>
+</aside>
+
+<main>
+<header>
+  <div>
+    <small>AP PHYSICS 1 / LEARNING PORTAL</small>
+    <div style="font-weight:bold;margin-top:5px" id="headerTitle">Student Dashboard</div>
+  </div>
+  <div class="switch">
+    <button id="studentBtn" class="active" onclick="setRole('student')">Student</button>
+    <button id="teacherBtn" onclick="setRole('teacher')">Teacher</button>
+  </div>
+</header>
+
+<div class="content">
+<div id="studentView">
+  <div class="eyebrow">WELCOME TO YOUR LEARNING SPACE</div>
+  <h1>Keep moving forward.</h1>
+  <p class="muted">Explore, practice, and master the physics behind the world.</p>
+
+  <div class="grid">
+    <div class="card"><div class="muted">COURSE PROGRESS</div><div class="metric">78%</div><div class="muted">Overall completion</div></div>
+    <div class="card"><div class="muted">HOMEWORK</div><div class="metric">85%</div><div class="muted">Assignments completed</div></div>
+    <div class="card"><div class="muted">LABS</div><div class="metric">92%</div><div class="muted">Labs completed</div></div>
+    <div class="card"><div class="muted">QUIZ AVERAGE</div><div class="metric">76%</div><div class="muted">Assessment performance</div></div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h2>⚛ Physics Topic Mastery</h2>
+      <p class="muted">Your progress across AP Physics 1 units</p>
+      <div id="units"></div>
+    </div>
+    <div class="card">
+      <h2>Upcoming Work</h2>
+      <div class="assignment"><b>Kinematics Worksheet</b><br><small>Homework · Dec 8</small></div>
+      <div class="assignment"><b>Force Lab Report</b><br><small>Lab · Dec 10</small></div>
+      <div class="assignment"><b>Energy Practice</b><br><small>Study · Dec 12</small></div>
+    </div>
+  </div>
+</div>
+
+<div id="teacherView" style="display:none">
+  <div class="eyebrow">CLASS MANAGEMENT</div>
+  <h1>Monitor your classroom.</h1>
+  <p class="muted">Track student performance and identify who may need additional support.</p>
+
+  <div class="grid">
+    <div class="card"><div class="muted">TOTAL STUDENTS</div><div class="metric">84</div><div class="muted">Across all classes</div></div>
+    <div class="card"><div class="muted">ON TRACK</div><div class="metric">62</div><div class="muted">Meeting expectations</div></div>
+    <div class="card"><div class="muted">MONITOR</div><div class="metric">14</div><div class="muted">May need support</div></div>
+    <div class="card"><div class="muted">URGENT FLAGS</div><div class="metric" style="color:var(--red)">8</div><div class="muted">Needs teacher check-in</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Student Support Center</h2>
+    <p class="muted">Demonstration records showing students who may benefit from additional attention.</p>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>STUDENT</th><th>CLASS</th><th>PROGRESS</th><th>GRADE</th><th>MISSING</th><th>STATUS</th><th></th></tr></thead>
+      <tbody id="students"></tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2>Flag System</h2>
+    <div class="assignment"><span class="tag red">RED</span> &nbsp; Immediate teacher check-in</div>
+    <div class="assignment"><span class="tag yellow">YELLOW</span> &nbsp; Monitor progress</div>
+    <div class="assignment"><span class="tag blue">BLUE</span> &nbsp; Student requested help</div>
+    <div class="assignment"><span class="tag green">GREEN</span> &nbsp; On track</div>
+  </div>
+</div>
+
+<div id="otherSections">
+  <div class="section active" id="section-Overview"></div>
+  <div class="section" id="section-Labs">
+    <div class="eyebrow">EXPERIMENT & DISCOVER</div>
+    <h1>Physics Labs</h1>
+    <p class="muted">Explore physics through experimentation and data.</p>
+    <div class="topic"><h3>⚗ Motion & Kinematics Lab</h3><p class="muted">Investigate displacement, velocity, and acceleration.</p><span class="tag blue">Lab resources</span></div>
+    <div class="topic"><h3>⚗ Newton's Second Law</h3><p class="muted">Explore the relationship between force, mass, and acceleration.</p><span class="tag blue">Lab resources</span></div>
+    <div class="topic"><h3>⚗ Conservation of Energy</h3><p class="muted">Investigate potential and kinetic energy.</p><span class="tag blue">Lab resources</span></div>
+  </div>
+  <div class="section" id="section-Study Center">
+    <div class="eyebrow">LEARN & PRACTICE</div>
+    <h1>Study Center</h1>
+    <p class="muted">Choose an AP Physics 1 topic to review.</p>
+    <div id="studyTopics"></div>
+  </div>
+  <div class="section" id="section-Homework">
+    <div class="eyebrow">PRACTICE & APPLY</div>
+    <h1>Homework</h1>
+    <p class="muted">Keep track of your assignments and deadlines.</p>
+    <div class="topic"><h3>Kinematics Worksheet</h3><p class="muted">Practice displacement, velocity, and acceleration.</p><span class="tag yellow">In progress</span></div>
+    <div class="topic"><h3>Forces Problem Set</h3><p class="muted">Apply Newton's laws to real-world situations.</p><span class="tag red">Not started</span></div>
+    <div class="topic"><h3>Energy Problems</h3><p class="muted">Practice work and conservation of energy.</p><span class="tag green">Completed</span></div>
+  </div>
+  <div class="section" id="section-My Progress">
+    <div class="eyebrow">YOUR LEARNING JOURNEY</div>
+    <h1>My Progress</h1>
+    <div class="card"><h2>Overall course progress</h2><div class="metric">78%</div><div class="bar"><span style="width:78%"></span></div></div>
+    <div class="card" style="margin-top:15px"><h2>Topic mastery</h2><div id="progressUnits"></div></div>
+  </div>
+</div>
+
+<div class="tip">
+  <b class="cyan">⚛ PHYSICS TIP</b>
+  <p style="font-size:13px">Physics is about understanding relationships, not just memorizing equations. Always ask yourself what is happening physically before choosing an equation.</p>
+</div>
+</div>
+<footer>PHYSICS 1 HUB · AP PHYSICS 1 LEARNING PORTAL</footer>
+</main>
+</div>
+
+<script>
+const topics=[
+["Kinematics",95],["Forces & Dynamics",82],["Work & Energy",65],
+["Momentum",45],["Rotation",30]
+];
+
+function renderUnits(target){
+ document.getElementById(target).innerHTML=topics.map(([name,value])=>`
+ <div class="unit">
+ <div class="unitline"><span>${name}</span><span class="cyan">${value}%</span></div>
+ <div class="bar"><span style="width:${value}%"></span></div>
+ </div>`).join("");
+}
+renderUnits("units");
+renderUnits("progressUnits");
+
+document.getElementById("studyTopics").innerHTML=topics.map(([name])=>`
+ <div class="topic"><h3>${name}</h3>
+ <p class="muted">Review notes, equations, and practice problems for ${name}.</p>
+ </div>`).join("");
+
+const students=[
+["Alex Morgan","Period 1",92,91,0,"On Track","green"],
+["Jordan Lee","Period 2",58,61,3,"Needs Attention","red"],
+["Taylor Smith","Period 1",76,78,1,"Monitor","yellow"],
+["Casey Brown","Period 3",43,52,4,"Needs Attention","red"]
+];
+
+document.getElementById("students").innerHTML=students.map((s,i)=>`
+<tr>
+<td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}%</td>
+<td>${s[3]}%</td><td>${s[4]}</td>
+<td><span class="tag ${s[6]}">${s[5]}</span></td>
+<td><button class="action" onclick="alert('Demo student record. Secure student profiles will be added in a future version.')">View</button></td>
+</tr>`).join("");
+
+function setRole(role){
+ const teacher=role==="teacher";
+ document.getElementById("studentView").style.display=teacher?"none":"block";
+ document.getElementById("teacherView").style.display=teacher?"block":"none";
+ document.getElementById("otherSections").style.display=teacher?"none":"block";
+ document.getElementById("headerTitle").textContent=teacher?"Teacher Dashboard":"Student Dashboard";
+ document.getElementById("studentBtn").classList.toggle("active",!teacher);
+ document.getElementById("teacherBtn").classList.toggle("active",teacher);
+}
+
+function showSection(name,button){
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ const section=document.getElementById("section-"+name);
+ if(section)section.classList.add("active");
+ document.getElementById("studentView").style.display=name==="Overview"?"block":"none";
+ document.getElementById("otherSections").style.display="block";
+ document.getElementById("teacherView").style.display="none";
+ document.getElementById("headerTitle").textContent=name==="Overview"?"Student Dashboard":name;
+}
+</script>
+</body>
+</html>
